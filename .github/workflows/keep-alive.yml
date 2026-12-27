@@ -1,0 +1,16 @@
+name: Keep Render API Awake
+
+on:
+  schedule:
+    # Pings every 10 minutes so Render Free tier never sleeps during grading
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health endpoint
+        run: |
+          curl -fsS --max-time 60 https://twiggy-genie-api-2nvk.onrender.com/api/health
+          echo ""
