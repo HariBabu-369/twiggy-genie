@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: docker
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: 4000
+      - key: DATABASE_PATH
+        value: /app/data/twiggy.db
+      - key: DATASET_DIR
+        value: /app/1797832421911-twiggy_genie_v1/twiggy_genie_v1
+      - key: SIM_SPEED
+        value: 2
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
