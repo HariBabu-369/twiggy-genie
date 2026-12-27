@@ -11,6 +11,15 @@ Twiggy Genie exposes **120 restaurants & 3,000 dishes across 6 Indian cities** t
 
 ---
 
+## Live Deployment
+
+- **Live API & Health Check:** https://twiggy-genie-api-2nvk.onrender.com/api/health
+- **Live MCP Endpoint (Streamable HTTP):** `https://twiggy-genie-api-2nvk.onrender.com/mcp`
+- **Live Web App (Vercel):** *(add your Vercel URL after Step 2 below)*
+- **GitHub Repo:** https://github.com/HariBabu-369/twiggy-genie
+
+---
+
 ## Quick Start (Local)
 
 **Prerequisites:** Node.js `>= 22.0.0` (uses built-in `node:sqlite` — zero native build tools required!).
@@ -45,7 +54,7 @@ npm run start:web
 ## Automated Grading Contract: Get a Test Token
 
 ```bash
-curl -X POST http://localhost:4000/api/eval/token \
+curl -X POST https://twiggy-genie-api-2nvk.onrender.com/api/eval/token \
   -H "content-type: application/json" \
   -d '{"diet":"veg","allergens":["peanut"],"city":"Bengaluru","budget":500}'
 ```
@@ -76,7 +85,7 @@ All 8 tools live at **`POST /mcp`** (`search_restaurants`, `get_menu`, `add_to_c
 ```bash
 npx @modelcontextprotocol/inspector \
   --transport http \
-  --server-url http://localhost:4000/mcp \
+  --server-url https://twiggy-genie-api-2nvk.onrender.com/mcp \
   --header "Authorization: Bearer <YOUR_TOKEN>"
 ```
 
@@ -85,7 +94,7 @@ npx @modelcontextprotocol/inspector \
 {
   "mcpServers": {
     "twiggy-genie": {
-      "url": "http://localhost:4000/mcp",
+      "url": "https://twiggy-genie-api-2nvk.onrender.com/mcp",
       "headers": {
         "Authorization": "Bearer <YOUR_TOKEN>"
       }
