@@ -251,7 +251,7 @@ export function AuthScreen({
                     <select
                       value={diet}
                       onChange={(e) => setDiet(e.target.value as any)}
-                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-sm dark:text-white"
+                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-[#1f1612] dark:text-[#f6ede4] text-sm dark:[color-scheme:dark]"
                     >
                       <option value="veg">Veg</option>
                       <option value="jain">Jain</option>
@@ -266,7 +266,7 @@ export function AuthScreen({
                     <select
                       value={city}
                       onChange={(e) => setCity(e.target.value)}
-                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-sm dark:text-white"
+                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-[#1f1612] dark:text-[#f6ede4] text-sm dark:[color-scheme:dark]"
                     >
                       {CITIES.map((c) => (
                         <option key={c} value={c}>
@@ -285,7 +285,7 @@ export function AuthScreen({
                       max={20000}
                       value={budget}
                       onChange={(e) => setBudget(Number(e.target.value))}
-                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-sm dark:text-white"
+                      className="w-full px-3 py-2.5 rounded-2xl border border-[#e6dace] dark:border-[#3c3027] bg-[#fdfaf7] dark:bg-[#241c16] text-[#1f1612] dark:text-[#f6ede4] text-sm dark:[color-scheme:dark]"
                     />
                   </div>
                 </div>
