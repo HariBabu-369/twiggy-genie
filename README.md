@@ -15,7 +15,7 @@ Twiggy Genie exposes **120 restaurants & 3,000 dishes across 6 Indian cities** t
 
 - **Live API & Health Check:** https://twiggy-genie-api-2nvk.onrender.com/api/health
 - **Live MCP Endpoint (Streamable HTTP):** `https://twiggy-genie-api-2nvk.onrender.com/mcp`
-- **Live Web App (Vercel):** *(add your Vercel URL after Step 2 below)*
+- **Live Web App (Vercel):** https://twiggy-genie-bay-nine.vercel.app
 - **GitHub Repo:** https://github.com/HariBabu-369/twiggy-genie
 
 ---
