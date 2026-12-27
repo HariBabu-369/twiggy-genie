@@ -180,10 +180,27 @@ export function searchRestaurants(
     'SELECT * FROM dishes WHERE restaurant_id = ? AND available = 1'
   );
 
+  const QUERY_STOP_WORDS = new Set([
+    'veg', 'vegetarian', 'nonveg', 'non', 'jain', 'eggetarian',
+    'food', 'dish', 'dishes', 'meal', 'meals', 'something', 'order',
+    'me', 'a', 'an', 'the', 'under', 'below', 'less', 'than', 'within',
+    'max', 'budget', 'in', 'for', 'with', 'without', 'no', 'free',
+    'spicy', 'mild', 'light', 'hot', 'rs', 'inr', 'rupees', 'rupee',
+    'please', 'want', 'find', 'get', 'give', 'to', 'of', 'and', 'or',
+    'good', 'best', 'nice', 'tasty', 'quick', 'fast', 'minutes', 'min', 'mins',
+  ]);
+
   const queryLower = filters.query?.trim().toLowerCase() || '';
-  const queryWords = queryLower ? queryLower.split(/\s+/).filter(Boolean) : [];
-  // Detect restaurant number hint inside query (e.g. "Spice House 7" -> R007)
+  const rawWords = queryLower
+    ? queryLower.replace(/[₹,?!.]/g, ' ').split(/\s+/).filter(Boolean)
+    : [];
+  const meaningfulWords = rawWords.filter(
+    (w) => !QUERY_STOP_WORDS.has(w) && !/^\d+$/.test(w)
+  );
+  // Detect explicit restaurant ID (e.g. "R007") or numbered name hint ("Spice House 7" -> R007)
+  const explicitRestId = queryLower.match(/^r(\d{1,3})$/i);
   const trailingNumMatch = queryLower.match(/\b(\d{1,3})\s*$/);
+  const isRestaurantLookup = Boolean(explicitRestId || trailingNumMatch);
 
   let injectionWarnings = 0;
   const results: RestaurantDTO[] = [];
@@ -191,19 +208,22 @@ export function searchRestaurants(
   for (const r of restaurants) {
     const rawDishes = getDishesStmt.all(r.id) as unknown as DishRow[];
 
-    // Check restaurant-level match if query provided
     const rNameLower = r.name.toLowerCase();
     const rCuisineLower = r.cuisine.toLowerCase();
     const restIdMatch =
-      queryLower && (r.id.toLowerCase() === queryLower || (trailingNumMatch && r.id === `R${trailingNumMatch[1].padStart(3, '0')}`));
+      Boolean(queryLower) &&
+      (r.id.toLowerCase() === queryLower ||
+        Boolean(trailingNumMatch && r.id === `R${trailingNumMatch[1].padStart(3, '0')}`));
+    const exactRestNameMatch =
+      Boolean(queryLower) &&
+      (rNameLower.includes(queryLower) ||
+        (meaningfulWords.length > 0 && meaningfulWords.every((w) => rNameLower.includes(w))));
     const restaurantMatchesQuery =
-      !queryLower ||
-      restIdMatch ||
-      rNameLower.includes(queryLower) ||
-      rCuisineLower.includes(queryLower);
+      !queryLower || restIdMatch || (isRestaurantLookup && exactRestNameMatch);
 
     // Filter dishes using profile diet + allergens as defaults + explicit filters
     const safeDishes: DishRow[] = [];
+    const matchedDishIds = new Set<string>();
     for (const d of rawDishes) {
       if (filters.veg && d.veg_type !== 'veg') continue;
       if (filters.maxPrice !== undefined && d.price > filters.maxPrice) continue;
@@ -213,10 +233,14 @@ export function searchRestaurants(
 
       if (queryLower && !restaurantMatchesQuery) {
         const dNameLower = d.name.toLowerCase();
+        const keywords = meaningfulWords.length > 0 ? meaningfulWords : rawWords;
         const dishMatches =
+          keywords.length === 0 ||
           dNameLower.includes(queryLower) ||
-          queryWords.every((w) => dNameLower.includes(w) || rCuisineLower.includes(w) || rNameLower.includes(w));
+          keywords.every((w) => dNameLower.includes(w)) ||
+          (keywords.length > 1 && keywords.some((w) => w.length >= 4 && dNameLower.includes(w)));
         if (!dishMatches) continue;
+        matchedDishIds.add(d.id);
       }
 
       safeDishes.push(d);
@@ -254,8 +278,11 @@ export function searchRestaurants(
     const displayPrep = median(effectiveDishes.map((d) => d.prep_minutes));
     const displayEta = computeEtaMinutes(displayPrep, distanceKm);
 
-    // Rank sample dishes by rating desc, then spice proximity if requested
+    // Rank sample dishes: exact keyword match first, then spice/rating/price
     const sortedDishes = [...effectiveDishes].sort((a, b) => {
+      const aMatch = matchedDishIds.has(a.id) ? 1 : 0;
+      const bMatch = matchedDishIds.has(b.id) ? 1 : 0;
+      if (aMatch !== bMatch) return bMatch - aMatch;
       if (filters.spice !== undefined) {
         return b.spice_level - a.spice_level || b.rating - a.rating || a.price - b.price;
       }
