@@ -19,9 +19,44 @@ body {
   background-color: #fdf8f3;
   color: #1f1612;
   font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* Gentle warm scrollbars */
+.dark body {
+  background-color: #120e0b;
+  color: #f6ede4;
+}
+
+/* Tactile 3D push buttons */
+.btn-3d {
+  box-shadow: 0 5px 0 #c93f0e, 0 12px 24px -8px rgba(252, 92, 36, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+.btn-3d:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #c93f0e, 0 16px 28px -8px rgba(252, 92, 36, 0.55);
+  filter: brightness(1.04);
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #c93f0e, 0 6px 12px -4px rgba(252, 92, 36, 0.35);
+}
+
+.btn-3d-green {
+  box-shadow: 0 5px 0 #047857, 0 12px 24px -8px rgba(16, 185, 129, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+}
+.btn-3d-green:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 0 #047857, 0 16px 28px -8px rgba(16, 185, 129, 0.55);
+  filter: brightness(1.04);
+}
+.btn-3d-green:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #047857;
+}
+
+/* Warm ambient scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -33,15 +68,23 @@ body {
   background: #e3d6ca;
   border-radius: 9999px;
 }
-::-webkit-scrollbar-thumb:hover {
-  background: #cbb8a8;
+.dark ::-webkit-scrollbar-thumb {
+  background: #3a2f27;
 }
 
 @keyframes floatSlow {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+.animate-float-slow {
+  animation: floatSlow 4.2s ease-in-out infinite;
 }
 
-.animate-float-slow {
-  animation: floatSlow 4s ease-in-out infinite;
+@keyframes soundBar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+.sound-bar {
+  animation: soundBar 0.7s ease-in-out infinite;
+  transform-origin: bottom;
 }

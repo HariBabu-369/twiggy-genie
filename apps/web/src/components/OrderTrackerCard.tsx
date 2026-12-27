@@ -88,29 +88,29 @@ export function OrderTrackerCard({
   };
 
   return (
-    <div className="mt-2.5 rounded-2xl border border-[#ece2d8] bg-white p-4 shadow-sm">
+    <div className="mt-2.5 rounded-2xl border border-[#ece2d8] dark:border-[#352a22] bg-white dark:bg-[#1c1612] p-4 shadow-md dark:shadow-black/40">
       <div className="flex items-start justify-between gap-2 mb-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-display font-semibold text-base text-[#1f1612]">
+            <span className="font-display font-semibold text-base text-[#1f1612] dark:text-[#f8efe6]">
               {order.restaurantName}
             </span>
             <span
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                 order.status === 'CANCELLED'
-                  ? 'bg-rose-100 text-rose-700'
+                  ? 'bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300'
                   : order.status === 'DELIVERED'
-                    ? 'bg-emerald-100 text-emerald-700'
-                    : 'bg-[#fff0e8] text-[#d94612]'
+                    ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-[#fff0e8] dark:bg-[#492214] text-[#d94612] dark:text-[#ff9870]'
               }`}
             >
               {LABELS[order.status] ?? order.status}
             </span>
           </div>
-          <p className="text-xs text-[#7a685b] mt-0.5 flex items-center gap-2">
+          <p className="text-xs text-[#7a685b] dark:text-[#b29f8f] mt-0.5 flex items-center gap-2">
             <span>{order.id}</span>
             <span>·</span>
-            <span className="font-semibold text-[#1f1612]">₹{order.totals.total}</span>
+            <span className="font-semibold text-[#1f1612] dark:text-white">₹{order.totals.total}</span>
             <span>·</span>
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3 h-3 text-[#fc5c24]" /> ~{order.etaMin} min
@@ -123,7 +123,7 @@ export function OrderTrackerCard({
             type="button"
             disabled={cancelling}
             onClick={handleCancel}
-            className="text-xs px-3 py-1 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 font-medium transition disabled:opacity-50"
+            className="text-xs px-3 py-1 rounded-xl border border-rose-200 dark:border-rose-800 text-rose-600 dark:text-rose-300 hover:bg-rose-50 dark:hover:bg-rose-950/60 font-medium transition disabled:opacity-50"
           >
             {cancelling ? 'Cancelling...' : 'Cancel order'}
           </button>
@@ -131,15 +131,15 @@ export function OrderTrackerCard({
       </div>
 
       {order.status === 'CANCELLED' ? (
-        <div className="flex items-center gap-2 text-xs text-rose-700 bg-rose-50 p-3 rounded-xl">
+        <div className="flex items-center gap-2 text-xs text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/50 p-3 rounded-xl">
           <XCircle className="w-4 h-4 shrink-0" />
           <span>{order.cancelReason || 'Your order was cancelled.'}</span>
         </div>
       ) : (
         <div className="relative">
-          <div className="absolute left-0 right-0 top-3.5 h-1 bg-[#f0e7dd] rounded-full overflow-hidden mx-6">
+          <div className="absolute left-0 right-0 top-3.5 h-1.5 bg-[#f0e7dd] dark:bg-[#32271f] rounded-full overflow-hidden mx-6">
             <div
-              className="h-full bg-emerald-500 transition-all duration-700 rounded-full"
+              className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-700 rounded-full"
               style={{ width: `${Math.max(0, (currentIdx / (STEPS.length - 1)) * 100)}%` }}
             />
           </div>
@@ -152,15 +152,17 @@ export function OrderTrackerCard({
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center mb-1.5 border-2 transition ${
                       done
-                        ? 'bg-emerald-500 border-emerald-500 text-white shadow-sm'
-                        : 'bg-white border-[#e6dace] text-[#b3a192]'
+                        ? 'bg-gradient-to-br from-emerald-500 to-teal-500 border-emerald-400 text-white shadow-md shadow-emerald-500/30'
+                        : 'bg-white dark:bg-[#241c16] border-[#e6dace] dark:border-[#3c3027] text-[#b3a192] dark:text-[#6f5f52]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <span
                     className={`text-[11px] leading-tight ${
-                      done ? 'text-[#1f1612] font-semibold' : 'text-[#9e8b7c]'
+                      done
+                        ? 'text-[#1f1612] dark:text-white font-semibold'
+                        : 'text-[#9e8b7c] dark:text-[#786658]'
                     }`}
                   >
                     {LABELS[st]}

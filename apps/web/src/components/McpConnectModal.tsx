@@ -36,7 +36,7 @@ export function McpConnectModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div className="bg-white dark:bg-[#1c1612] rounded-2xl max-w-xl w-full p-6 shadow-2xl border border-stone-200 dark:border-[#342921] text-[#1f1612] dark:text-[#f6ede4] max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Plug className="w-5 h-5 text-twiggy-500" />
